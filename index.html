@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SportsHub | Premium Sports Store</title>
+    <meta
+      name="description"
+      content="SportsHub is a premium online sports store for cricket, football, basketball, tennis, badminton, fitness and more."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <section id="authScreen" class="auth-screen">
+        <div class="auth-grid">
+          <div class="auth-visual">
+            <div class="brand-mark">SportsHub</div>
+            <h1>Gear Up. Play Hard. Win More.</h1>
+            <p>Everything you need for your game, all in one place.</p>
+            <div class="sport-icons" aria-label="sports themes">
+              <span>⚽</span>
+              <span>🏏</span>
+              <span>🏀</span>
+              <span>🎾</span>
+              <span>🏸</span>
+              <span>🏃</span>
+            </div>
+          </div>
+
+          <div class="auth-panel">
+            <div id="loginView" class="auth-card active">
+              <h2>Welcome Back!</h2>
+              <form id="loginForm" novalidate>
+                <label>
+                  <span>Email / Mobile Number</span>
+                  <input type="text" id="loginIdentifier" placeholder="enter your email or mobile" required />
+                </label>
+                <label class="password-field">
+                  <span>Password</span>
+                  <div class="password-wrapper">
+                    <input type="password" id="loginPassword" placeholder="enter your password" required />
+                    <button type="button" class="toggle-password" data-target="loginPassword">Show</button>
+                  </div>
+                </label>
+                <div class="row-between">
+                  <label class="checkbox-row">
+                    <input type="checkbox" />
+                    <span>Remember me</span>
+                  </label>
+                  <button type="button" class="text-button" id="forgotPasswordBtn">Forgot Password?</button>
+                </div>
+                <button type="submit" class="primary-btn wide">Login</button>
+                <div class="divider"><span>OR</span></div>
+                <button type="button" class="secondary-btn wide" id="googleAuthBtn">Continue with Google</button>
+                <p class="auth-switch">
+                  Don't have an account? <button type="button" class="text-button" id="showSignupBtn">Sign Up</button>
+                </p>
+              </form>
+            </div>
+
+            <div id="signupView" class="auth-card">
+              <h2>Create Account</h2>
+              <form id="signupForm" novalidate>
+                <label>
+                  <span>Full Name</span>
+                  <input type="text" id="signupName" placeholder="your full name" required />
+                </label>
+                <label>
+                  <span>Email</span>
+                  <input type="email" id="signupEmail" placeholder="you@example.com" required />
+                </label>
+                <label>
+                  <span>Mobile Number</span>
+                  <input type="tel" id="signupMobile" placeholder="+91 98765 43210" required />
+                </label>
+                <label class="password-field">
+                  <span>Password</span>
+                  <div class="password-wrapper">
+                    <input type="password" id="signupPassword" placeholder="create a password" required />
+                    <button type="button" class="toggle-password" data-target="signupPassword">Show</button>
+                  </div>
+                </label>
+                <label class="password-field">
+                  <span>Confirm Password</span>
+                  <div class="password-wrapper">
+                    <input type="password" id="signupConfirmPassword" placeholder="re-enter password" required />
+                    <button type="button" class="toggle-password" data-target="signupConfirmPassword">Show</button>
+                  </div>
+                </label>
+                <label>
+                  <span>Date of Birth</span>
+                  <input type="date" id="signupDob" required />
+                </label>
+                <button type="submit" class="primary-btn wide">Create Account</button>
+                <p class="auth-switch">
+                  Already have an account? <button type="button" class="text-button" id="showLoginBtn">Login</button>
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="mainApp" class="app-shell hidden">
+        <header class="site-header">
+          <div class="container nav-wrap">
+            <div class="logo-block">
+              <div class="logo-badge">S</div>
+              <span>SportsHub</span>
+            </div>
+            <nav class="main-nav" aria-label="main navigation">
+              <button class="nav-link active" data-page="home">Home</button>
+              <button class="nav-link" data-page="shop">Shop</button>
+              <button class="nav-link" data-page="categories">Categories</button>
+              <button class="nav-link" data-page="offers">Offers</button>
+              <button class="nav-link" data-page="new-arrivals">New Arrivals</button>
+              <button class="nav-link" data-page="about">About</button>
+              <button class="nav-link" data-page="contact">Contact</button>
+            </nav>
+            <div class="nav-actions">
+              <div class="search-box">
+                <span>⌕</span>
+                <input id="headerSearch" type="text" placeholder="Search sports gear" />
+              </div>
+              <button class="icon-button" data-page="wishlist" aria-label="Wishlist">♡</button>
+              <button class="icon-button cart-button" data-page="cart" aria-label="Cart">
+                🛒<span id="cartBadge" class="cart-badge">0</span>
+              </button>
+              <button class="icon-button" data-page="profile" aria-label="Profile">👤</button>
+            </div>
+            <button class="mobile-menu" aria-label="Toggle menu">☰</button>
+          </div>
+        </header>
+
+        <main id="pageContent" class="page-content"></main>
+
+        <footer class="site-footer">
+          <div class="container footer-grid">
+            <div>
+              <h3>SportsHub</h3>
+              <p>Your ultimate destination for sports gear.</p>
+            </div>
+            <div>
+              <h4>Quick Links</h4>
+              <ul>
+                <li>Home</li>
+                <li>Shop</li>
+                <li>Categories</li>
+                <li>Offers</li>
+                <li>About</li>
+                <li>Contact</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Customer Support</h4>
+              <ul>
+                <li>Help Center</li>
+                <li>Shipping</li>
+                <li>Returns</li>
+                <li>Order Tracking</li>
+                <li>FAQs</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Legal</h4>
+              <ul>
+                <li>Privacy Policy</li>
+                <li>Terms &amp; Conditions</li>
+                <li>Refund Policy</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Social Media</h4>
+              <ul>
+                <li>Instagram</li>
+                <li>YouTube</li>
+                <li>Facebook</li>
+                <li>X</li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">© 2026 SportsHub. All rights reserved.</div>
+        </footer>
+      </div>
+    </div>
+
+    <div id="productModal" class="modal hidden" aria-hidden="true"></div>
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
